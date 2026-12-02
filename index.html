@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Countdown Timer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="countdown" aria-label="Countdown timer">
+    <div id="clock" class="clock" role="timer" aria-label="Time remaining" aria-live="off">
+      <span id="clock-text" class="visually-hidden">00:05:00</span>
+      <span id="clock-display" class="clock-display" aria-hidden="true"></span>
+    </div>
+    <p id="status" class="status" role="status"></p>
+
+    <form id="timer-form" novalidate>
+      <fieldset id="duration" aria-label="Countdown duration">
+        <label for="hours">Hours
+          <input id="hours" type="text" inputmode="numeric" autocomplete="off" value="00" aria-describedby="error">
+        </label>
+        <label for="minutes">Minutes
+          <input id="minutes" type="text" inputmode="numeric" autocomplete="off" value="05" aria-describedby="error">
+        </label>
+        <label for="seconds">Seconds
+          <input id="seconds" type="text" inputmode="numeric" autocomplete="off" value="00" aria-describedby="error">
+        </label>
+      </fieldset>
+      <p id="error" class="error" role="alert"></p>
+
+      <div class="controls">
+        <button id="start" type="submit" class="primary">Start</button>
+        <button id="pause" type="button" disabled>Pause</button>
+        <button id="reset" type="button">Reset</button>
+        <button id="fullscreen" type="button">Full screen</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
