@@ -2,39 +2,6 @@
 
 const clock = document.querySelector("#clock");
 const clockText = document.querySelector("#clock-text");
-const clockDisplay = document.querySelector("#clock-display");
-const digitSegments = [
-  "abcdef", "bc", "abdeg", "abcdg", "bcfg",
-  "acdfg", "acdefg", "abc", "abcdefg", "abcdfg"
-];
-const digits = [];
-
-for (const character of clockText.textContent) {
-  const cell = document.createElement("span");
-  if (character === ":") {
-    cell.className = "clock-colon";
-  } else {
-    cell.className = "clock-digit";
-    const segments = [..."abcdefg"].map((name) => {
-      const segment = document.createElement("span");
-      segment.className = "segment segment-" + name;
-      cell.append(segment);
-      return segment;
-    });
-    digits.push(segments);
-  }
-  clockDisplay.append(cell);
-}
-
-function drawTime(parts) {
-  clockText.textContent = parts.join(":");
-  [...parts.join("")].forEach((character, index) => {
-    const active = digitSegments[Number(character)];
-    digits[index].forEach((segment, position) => {
-      segment.classList.toggle("lit", active.includes("abcdefg"[position]));
-    });
-  });
-}
 const status = document.querySelector("#status");
 const error = document.querySelector("#error");
 const form = document.querySelector("#timer-form");
@@ -57,12 +24,14 @@ const pad = (value) => String(value).padStart(2, "0");
 function renderTime() {
   clock.classList.toggle("final-minute", state !== "idle" && remaining <= 60 * 1000);
   const totalSeconds = Math.ceil(remaining / 1000);
-  const hours = Math.floor(totalSeconds / 3600);
-  const minutes = Math.floor(totalSeconds / 60) % 60;
+  const minutes = Math.floor(totalSeconds / 60);
   const seconds = totalSeconds % 60;
-  const parts = [hours, minutes, seconds].map(pad);
+  const parts = [minutes, seconds].map(pad);
   const time = parts.join(":");
-  if (clockText.textContent !== time) drawTime(parts);
+  if (clockText.textContent !== time) clockText.textContent = time;
+  const turn = Math.min(1, remaining / lastDuration);
+  clock.style.setProperty("--remaining-turn", turn + "turn");
+  clock.classList.toggle("ring-empty", turn === 0);
   return parts;
 }
 
@@ -81,8 +50,8 @@ function clearError() {
 }
 
 function readDuration() {
-  const limits = [99, 59, 59];
-  const names = ["Hours", "Minutes", "Seconds"];
+  const limits = [99, 59];
+  const names = ["Minutes", "Seconds"];
   const values = fields.map((field) => field.value.trim());
   const invalidIndex = values.findIndex((value, index) =>
     !/^[0-9]+$/.test(value) || Number(value) > limits[index]
@@ -95,12 +64,12 @@ function readDuration() {
     return null;
   }
 
-  const [hours, minutes, seconds] = values.map(Number);
-  const milliseconds = (hours * 3600 + minutes * 60 + seconds) * 1000;
+  const [minutes, seconds] = values.map(Number);
+  const milliseconds = (minutes * 60 + seconds) * 1000;
   if (milliseconds === 0) {
-    fields[2].setAttribute("aria-invalid", "true");
+    fields[1].setAttribute("aria-invalid", "true");
     error.textContent = "Set a duration of at least one second.";
-    fields[2].focus();
+    fields[1].focus();
     return null;
   }
   return milliseconds;
@@ -195,4 +164,4 @@ document.addEventListener("fullscreenchange", () => {
   }
 });
 
-drawTime(renderTime());
+renderTime();

@@ -10,17 +10,25 @@
 </head>
 <body>
   <main class="countdown" aria-label="Countdown timer">
-    <div id="clock" class="clock" role="timer" aria-label="Time remaining" aria-live="off">
-      <span id="clock-text" class="visually-hidden">00:05:00</span>
-      <span id="clock-display" class="clock-display" aria-hidden="true"></span>
-    </div>
-    <p id="status" class="status" role="status"></p>
+    <section class="stage" aria-label="Countdown display">
+      <img class="event-logo" src="assets/innovation-nation.webp" alt="IEEE Innovation Nation Sri Lanka">
+      <div id="clock" class="clock">
+        <div class="ring-ticks" aria-hidden="true"></div>
+        <div class="ring-track" aria-hidden="true"></div>
+        <div class="ring-progress" aria-hidden="true"></div>
+        <div class="ring-marker" aria-hidden="true"></div>
+        <div id="clock-text" class="clock-text" role="timer" aria-label="Time remaining" aria-live="off">05:00</div>
+      </div>
+      <p id="status" class="status" role="status"></p>
+      <div class="organizer">
+        <span>Organized by</span>
+        <img src="assets/ieee-young-professionals.png" alt="IEEE Young Professionals Sri Lanka">
+      </div>
+      <span class="event-site">innovationnation.lk</span>
+    </section>
 
     <form id="timer-form" novalidate>
       <fieldset id="duration" aria-label="Countdown duration">
-        <label for="hours">Hours
-          <input id="hours" type="text" inputmode="numeric" autocomplete="off" value="00" aria-describedby="error">
-        </label>
         <label for="minutes">Minutes
           <input id="minutes" type="text" inputmode="numeric" autocomplete="off" value="05" aria-describedby="error">
         </label>
